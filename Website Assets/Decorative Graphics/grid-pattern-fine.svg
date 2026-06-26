@@ -1,0 +1,7 @@
+<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <!-- Tileable 32x32px grid unit used as a repeating background-image across hero
+       and placeholder sections. Line color: steel-200 (#C9CDD2) at 6% opacity. -->
+  <rect width="32" height="32" fill="none"/>
+  <line x1="0" y1="0" x2="0" y2="32" stroke="#C9CDD2" stroke-opacity="0.06" stroke-width="1"/>
+  <line x1="0" y1="0" x2="32" y2="0" stroke="#C9CDD2" stroke-opacity="0.06" stroke-width="1"/>
+</svg>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Datum Industrial Brand Guide</title>
+<style>
+  @page { size: letter; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    color: #0B0D0F;
+    background: #F7F7F5;
+  }
+  .page {
+    width: 8.5in;
+    min-height: 11in;
+    padding: 0.75in;
+    position: relative;
+    page-break-after: always;
+  }
+  .page:last-child { page-break-after: auto; }
+  .page-dark {
+    background: #0B0D0F;
+    color: #F7F7F5;
+  }
+  .page-light { background: #F7F7F5; color: #0B0D0F; }
+
+  .eyebrow {
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #FF5A1F;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
+    line-height: 1.05;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    letter-spacing: -0.3px;
+  }
+  h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  p { font-size: 12px; line-height: 1.6; color: #5B6470; margin-bottom: 10px; }
+  .page-dark p { color: #C9CDD2; }
+  .page-dark h2, .page-dark h3 { color: #F7F7F5; }
+
+  .footer-tag {
+    position: absolute;
+    bottom: 0.5in;
+    left: 0.75in;
+    right: 0.75in;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Courier New', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #5B6470;
+    text-transform: uppercase;
+    border-top: 1px solid rgba(91,100,112,0.3);
+    padding-top: 10px;
+  }
+
+  /* Cover page */
+  .cover { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; height: 9.5in; box-sizing: border-box; }
+  .cover img { width: 64px; height: 64px; margin-bottom: 40px; }
+  .cover h1 { font-size: 52px; }
+  .cover .subtitle { font-size: 16px; color: #8A929C; margin-top: 8px; letter-spacing: 0.5px; }
+  .cover .meta { margin-top: 60px; font-family: 'Courier New', monospace; font-size: 10px; color: #5B6470; letter-spacing: 1px; }
+
+  /* Colour swatches */
+  .swatch-grid { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; }
+  .swatch { width: 140px; }
+  .swatch-block { width: 140px; height: 90px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.08); }
+  .swatch-name { font-size: 11px; font-weight: 600; margin-top: 8px; }
+  .swatch-hex { font-family: 'Courier New', monospace; font-size: 10px; color: #5B6470; }
+
+  /* Type specimens */
+  .type-specimen { margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid rgba(91,100,112,0.2); }
+  .type-specimen .sample { font-size: 32px; margin-bottom: 6px; }
+  .type-meta { font-family: 'Courier New', monospace; font-size: 10px; color: #FF5A1F; letter-spacing: 0.5px; }
+
+  /* Component examples */
+  .btn-row { display: flex; gap: 14px; margin: 16px 0; align-items: center; }
+  .btn-primary {
+    background: #FF5A1F; color: #0B0D0F; font-family: 'Courier New', monospace;
+    font-size: 10px; text-transform: uppercase; letter-spacing: 1px; padding: 12px 24px;
+    border-radius: 2px; display: inline-block;
+  }
+  .btn-secondary {
+    border: 1px solid #5B6470; color: #F7F7F5; font-family: 'Courier New', monospace;
+    font-size: 10px; text-transform: uppercase; letter-spacing: 1px; padding: 12px 24px;
+    border-radius: 2px; display: inline-block;
+  }
+  .tag-example {
+    border: 1px solid rgba(91,100,112,0.4); font-family: 'Courier New', monospace;
+    font-size: 9px; text-transform: uppercase; letter-spacing: 1px; padding: 8px 14px;
+    display: inline-block; margin-right: 8px; border-radius: 2px;
+  }
+  .card-example {
+    background: #1A1D21; padding: 20px; border-radius: 4px; width: 220px; display: inline-block; margin-right: 16px;
+  }
+  .card-example .num { font-family: 'Courier New', monospace; font-size: 10px; color: #FF5A1F; }
+  .card-example h3 { color: #F7F7F5; margin-top: 8px; font-size: 14px; }
+  .card-example p { font-size: 10px; color: #8A929C; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  th, td { text-align: left; padding: 8px 10px; font-size: 11px; border-bottom: 1px solid rgba(91,100,112,0.2); }
+  th { font-family: 'Courier New', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.5px; color: #5B6470; }
+  .page-dark th, .page-dark td { border-bottom: 1px solid rgba(201,205,210,0.15); }
+  .page-dark th { color: #8A929C; }
+  .page-dark td { color: #C9CDD2; }
+
+  .icon-mark { width: 28px; height: 28px; vertical-align: middle; }
+  .gap-note {
+    background: rgba(255,90,31,0.08); border-left: 3px solid #FF5A1F; padding: 14px 18px; margin: 16px 0;
+    font-size: 11px;
+  }
+  .gap-note strong { color: #FF5A1F; }
+
+  ul { margin: 8px 0 8px 20px; font-size: 12px; color: #5B6470; line-height: 1.7; }
+  .page-dark ul { color: #C9CDD2; }
+  ul li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="page page-dark cover">
+  <img src="data:image/png;base64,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" alt="">
+  <h1>Datum Industrial<br>Brand Guide</h1>
+  <p class="subtitle">Colour, typography, components, voice, and visual language —<br>documenting the brand system as it exists today.</p>
+  <div class="meta">VERSION 1 &nbsp;·&nbsp; BUILT FROM THE LIVE WEBSITE CODEBASE &nbsp;·&nbsp; SEE BRAND EVOLUTION ROADMAP FOR WHAT'S NEXT</div>
+</div>
+
+<!-- INTRO / HOW TO USE -->
+<div class="page page-light">
+  <div class="eyebrow">Before You Begin</div>
+  <h1>How to Use This Guide</h1>
+  <p>This guide documents the Datum Industrial brand system exactly as it currently exists in the live
+  website — every colour, type size, and component shown here is verified directly against the
+  production codebase, not approximated or designed fresh for this document.</p>
+  <p>That also means this guide is honest about what's <em>not</em> finished yet. Datum Industrial does
+  not currently have a professionally designed logo — only a functional code-based icon-and-text
+  treatment. Rather than present that placeholder as a finished brand mark, this guide documents it
+  clearly as a work in progress and points to where the fuller recommendation lives.</p>
+  <div class="gap-note">
+    <strong>What this guide covers well:</strong> colour system, typography, UI components, icon usage,
+    voice and personality, and a clear logo status.<br><br>
+    <strong>What this guide intentionally does not cover yet:</strong> finished logo usage rules
+    (minimum size, clear space) and photography style guidelines — both depend on assets that don't
+    exist yet. See <em>Documents/Logo Development/</em> and <em>Documents/Photography Shot List/</em>
+    in the broader asset library for how to close those gaps.
+  </div>
+  <h2 style="margin-top:32px;">Contents</h2>
+  <ul>
+    <li>Brand Personality &amp; Voice</li>
+    <li>Logo &amp; Icon — Current Status</li>
+    <li>Colour Palette</li>
+    <li>Typography</li>
+    <li>Components — Buttons, Tags, Cards</li>
+    <li>Spacing &amp; Layout Principles</li>
+  </ul>
+  <div class="footer-tag"><span>DATUM INDUSTRIAL BRAND GUIDE</span><span>02</span></div>
+</div>
+
+<!-- BRAND PERSONALITY -->
+<div class="page page-dark">
+  <div class="eyebrow">Brand Personality</div>
+  <h1>Who We Sound Like</h1>
+  <p>Datum Industrial is an industrial reverse engineering and problem-solving company that uses 3D
+  scanning as one of its tools — not a scanning company, not a fabrication company. Every piece of
+  written and visual communication should reinforce that positioning.</p>
+  <h2 style="margin-top:28px;">Voice Principles</h2>
+  <ul>
+    <li><strong>Confident, not salesy.</strong> State what the company does plainly. Never exaggerate
+    capability or use hype language.</li>
+    <li><strong>Plain English over jargon.</strong> Technical concepts get explained, not assumed.</li>
+    <li><strong>Specific over generic.</strong> "We measure to ±0.025mm" beats "industry-leading
+    precision."</li>
+    <li><strong>Problem-first.</strong> Every page should answer: why should this customer trust Datum
+    Industrial with their problem?</li>
+  </ul>
+  <h2 style="margin-top:28px;">Visual Principles</h2>
+  <ul>
+    <li>Dark graphite backgrounds with a single, disciplined orange accent — never multiple competing
+    accent colours on one screen.</li>
+    <li>Monospace type for anything that reads like a measurement, label, or reference — eyebrows,
+    breadcrumbs, button text. This is the single most distinctive typographic decision in the system.</li>
+    <li>No gears, no sparks, no welding clichés, no generic "shiny factory" stock imagery.</li>
+    <li>Reference aesthetic: Tesla, Caterpillar, Siemens, Autodesk, SpaceX — premium industrial,
+    not traditional fabrication-shop marketing.</li>
+  </ul>
+  <div class="footer-tag"><span>DATUM INDUSTRIAL BRAND GUIDE</span><span>03</span></div>
+</div>
+
+<!-- LOGO STATUS -->
+<div class="page page-light">
+  <div class="eyebrow">Logo &amp; Icon</div>
+  <h1>Current Status</h1>
+  <p>There is currently no finished, exported logo. The header and footer use plain text ("DATUM
+  INDUSTRIAL" in the display typeface) next to the icon shown below. This is a functional placeholder,
+  not a designed brand mark.</p>
+  <div style="text-align:center; margin: 30px 0;">
+    <img src="data:image/png;base64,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" style="width:100px;height:100px;" alt="DatumMark icon">
+    <p style="margin-top:12px; font-weight:600; color:#0B0D0F;">"DatumMark" — the current icon</p>
+  </div>
+  <p>The icon depicts an engineering datum symbol — a reference point all measurements are taken from
+  on a real technical drawing — directly tied to the company name. It's a conceptually strong starting
+  point: simple, geometric, meaningful, and already works well at small sizes (it's the live favicon).</p>
+  <div class="gap-note">
+    <strong>Recommendation:</strong> bring this icon to a professional logo designer as a candidate to
+    refine, alongside developing a proper wordmark. Full reasoning in <em>Documents/Logo
+    Development/Logo-Development-Notes.md</em> and sequencing in <em>Documents/Brand
+    Evolution/Brand-Evolution-Roadmap.md</em>.
+  </div>
+  <h2 style="margin-top:28px;">Icon Colour Variants (already produced)</h2>
+  <table>
+    <tr><th>Variant</th><th>Use case</th></tr>
+    <tr><td>Orange (#FF5A1F)</td><td>Default — used everywhere on the live site</td></tr>
+    <tr><td>Black (#0B0D0F)</td><td>Light backgrounds, single-colour print</td></tr>
+    <tr><td>White (#F7F7F5)</td><td>Dark backgrounds, vehicle wraps on dark paint</td></tr>
+  </table>
+  <div class="footer-tag"><span>DATUM INDUSTRIAL BRAND GUIDE</span><span>04</span></div>
+</div>
+
+<!-- COLOUR PALETTE -->
+<div class="page page-light">
+  <div class="eyebrow">Colour</div>
+  <h1>Palette</h1>
+  <p>One accent colour, used deliberately and sparingly — like a calibration mark on a real engineering
+  drawing. Everything else is graphite, steel, or warm white.</p>
+  <div class="swatch-grid">
+    <div class="swatch"><div class="swatch-block" style="background:#FF5A1F;"></div><div class="swatch-name">Datum Orange</div><div class="swatch-hex">#FF5A1F</div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#C2440F;"></div><div class="swatch-name">Orange Dim</div><div class="swatch-hex">#C2440F</div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#0B0D0F;"></div><div class="swatch-name">Graphite 950</div><div class="swatch-hex">#0B0D0F</div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#101216;"></div><div class="swatch-name">Graphite 900</div><div class="swatch-hex">#101216</div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#1A1D21;"></div><div class="swatch-name">Graphite 800</div><div class="swatch-hex">#1A1D21</div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#242830;"></div><div class="swatch-name">Graphite 700</div><div class="swatch-hex">#242830</div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#5B6470;"></div><div class="swatch-name">Steel 600</div><div class="swatch-hex">#5B6470</div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#8A929C;"></div><div class="swatch-name">Steel 400</div><div class="swatch-hex">#8A929C</div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#C9CDD2;"></div><div class="swatch-name">Steel 200</div><div class="swatch-hex">#C9CDD2</div></div>
+    <div class="swatch"><div class="swatch-block" style="background:#F7F7F5; border:1px solid #ccc;"></div><div class="swatch-name">Warn White</div><div class="swatch-hex">#F7F7F5</div></div>
+  </div>
+  <p style="margin-top:20px;">Full RGB/HSL values and verified usage counts: <em>Documents/Colour
+  Codes/Colour-Palette.md</em>.</p>
+  <div class="footer-tag"><span>DATUM INDUSTRIAL BRAND GUIDE</span><span>05</span></div>
+</div>
+
+<!-- TYPOGRAPHY -->
+<div class="page page-light">
+  <div class="eyebrow">Typography</div>
+  <h1>Three Faces, Three Jobs</h1>
+  <div class="type-specimen">
+    <div class="type-meta">DISPLAY — INTER TIGHT — WEIGHTS 500/600/700</div>
+    <div class="sample" style="font-weight:700; letter-spacing:-0.5px;">We solve industrial problems.</div>
+    <p>Used for all headings. Tighter letter-spacing than standard Inter — confident, slightly
+    compressed, "engineering instrument" feel.</p>
+  </div>
+  <div class="type-specimen">
+    <div class="type-meta">BODY — INTER — WEIGHTS 400/500/600</div>
+    <div class="sample" style="font-weight:400; font-size:18px;">Reverse engineering parts that no longer exist.</div>
+    <p>Used for all paragraph text and UI labels. Chosen for readability at body-copy sizes.</p>
+  </div>
+  <div class="type-specimen">
+    <div class="type-meta">MONO / DATA — JETBRAINS MONO — WEIGHTS 400/500</div>
+    <div class="sample" style="font-family:'Courier New',monospace; font-size:22px; text-transform:uppercase; letter-spacing:2px;">REQUEST A QUOTE</div>
+    <p>The single most important typographic decision in the system. Used everywhere a real
+    engineering drawing would use stamped, monospaced text — eyebrows, breadcrumbs, button labels,
+    stat captions. Never used for headings or body copy.</p>
+  </div>
+  <p style="margin-top:10px;">All three are open-source (SIL Open Font License), free for commercial
+  use including print and signage, with no attribution required. Full detail: <em>Documents/Font
+  List/Typography.md</em>.</p>
+  <p style="margin-top:14px; font-size:10px; color:#8A929C;"><em>Note: this PDF was generated in an
+  environment without direct access to download Inter Tight, Inter, and JetBrains Mono, so the
+  specimens above are set in close system-font substitutes (a bold sans-serif and a true monospace)
+  rather than the exact typefaces — the labelled names and weights above are accurate; only the
+  rendering in this specific document is a stand-in. The live website renders the real fonts directly.</em></p>
+  <div class="footer-tag"><span>DATUM INDUSTRIAL BRAND GUIDE</span><span>06</span></div>
+</div>
+
+<!-- COMPONENTS -->
+<div class="page page-dark">
+  <div class="eyebrow">Components</div>
+  <h1>Buttons, Tags &amp; Cards</h1>
+  <h2>Buttons</h2>
+  <div class="btn-row">
+    <span class="btn-primary">Request a Quote</span>
+    <span class="btn-secondary">Learn More</span>
+  </div>
+  <p>Primary buttons are solid orange with dark text. Secondary buttons are an outline only — never
+  two solid-orange buttons competing on the same screen.</p>
+  <h2 style="margin-top:24px;">Tags</h2>
+  <div>
+    <span class="tag-example">Mining</span>
+    <span class="tag-example">Heavy Equipment</span>
+    <span class="tag-example">Rail</span>
+  </div>
+  <p style="margin-top:10px;">Small uppercase mono pills, used for cross-links between industries and
+  capabilities. Always monospace, always uppercase, always letter-spaced.</p>
+  <h2 style="margin-top:24px;">Cards</h2>
+  <div style="margin-top:10px;">
+    <div class="card-example">
+      <div class="num">01</div>
+      <h3>Reverse Engineering</h3>
+      <p>When the part no longer exists, and neither does the drawing.</p>
+    </div>
+    <div class="card-example">
+      <div class="num">02</div>
+      <h3>3D Scanning</h3>
+      <p>Capturing equipment with industrial precision.</p>
+    </div>
+  </div>
+  <p style="margin-top:16px;">Cards use a numbered index, a heading, and a short description — and
+  invert from light to dark on hover, a recurring interaction across the whole site.</p>
+  <div class="footer-tag"><span>DATUM INDUSTRIAL BRAND GUIDE</span><span>07</span></div>
+</div>
+
+<!-- LAYOUT PRINCIPLES -->
+<div class="page page-light">
+  <div class="eyebrow">Layout</div>
+  <h1>Spacing &amp; Structure</h1>
+  <h2>The Datum Mark Motif</h2>
+  <p>The site's icon doubles as a recurring visual motif — paired with a thin horizontal rule, it marks
+  section transitions the way a real engineering drawing marks a reference point. Use it sparingly, as
+  a signal, not decoration.</p>
+  <h2 style="margin-top:24px;">Section Rhythm</h2>
+  <p>Pages alternate light (warm white) and dark (graphite) section backgrounds in sequence — this
+  creates visual rhythm down a long page without needing additional dividers or borders.</p>
+  <h2 style="margin-top:24px;">The Fine Grid Pattern</h2>
+  <p>A subtle 32×32px grid (steel-200 at 6% opacity) appears behind hero sections — a quiet reference to
+  technical drawing paper, never loud enough to compete with foreground content.</p>
+  <h2 style="margin-top:24px;">Photography (when it exists)</h2>
+  <div class="gap-note">
+    No real photography exists yet — every image slot currently shows a styled placeholder graphic
+    instead. See <em>Documents/Photography Shot List/</em> and <em>Documents/AI Image Prompts/</em> for
+    how to close this gap, and revisit this section of the guide once real photography style can be
+    documented from actual images.
+  </div>
+  <div class="footer-tag"><span>DATUM INDUSTRIAL BRAND GUIDE</span><span>08</span></div>
+</div>
+
+</body>
+</html>

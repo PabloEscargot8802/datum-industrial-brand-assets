@@ -1,0 +1,15 @@
+{
+  "note": "Generated directly from tailwind.config.js. Source of truth: the website codebase, not this file. If the website's color tokens ever change, regenerate this file from tailwind.config.js rather than editing it by hand.",
+  "colors": {
+    "datum-orange": { "hex": "#FF5A1F", "rgb": [255, 90, 31], "hsl": [16, 100, 56], "role": "Primary accent" },
+    "datum-orange-dim": { "hex": "#C2440F", "rgb": [194, 68, 15], "hsl": [18, 86, 41], "role": "Reserve accent (defined, not yet in active use)" },
+    "graphite-950": { "hex": "#0B0D0F", "rgb": [11, 13, 15], "hsl": [210, 15, 5], "role": "Primary dark background / light-section text" },
+    "graphite-900": { "hex": "#101216", "rgb": [16, 18, 22], "hsl": [220, 16, 7], "role": "Lifted dark panel background" },
+    "graphite-800": { "hex": "#1A1D21", "rgb": [26, 29, 33], "hsl": [214, 12, 12], "role": "Card/panel background on dark sections" },
+    "graphite-700": { "hex": "#242830", "rgb": [36, 40, 48], "hsl": [220, 14, 16], "role": "Lightest graphite step" },
+    "steel-600": { "hex": "#5B6470", "rgb": [91, 100, 112], "hsl": [214, 10, 40], "role": "Borders, dividers" },
+    "steel-400": { "hex": "#8A929C", "rgb": [138, 146, 156], "hsl": [213, 8, 58], "role": "Secondary text on dark backgrounds" },
+    "steel-200": { "hex": "#C9CDD2", "rgb": [201, 205, 210], "hsl": [213, 9, 81], "role": "Body copy on dark backgrounds" },
+    "warn-white": { "hex": "#F7F7F5", "rgb": [247, 247, 245], "hsl": [60, 11, 96], "role": "Primary light background / dark-section text" }
+  }
+}

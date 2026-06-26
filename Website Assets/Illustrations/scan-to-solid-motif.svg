@@ -1,0 +1,27 @@
+<svg width="400" height="400" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <!--
+    "Scan to Solid" motif — the site's signature illustration, used in the homepage
+    hero. Depicts a point-cloud scan resolving into clean engineering line work,
+    visualizing the Scan -> Reverse Engineer -> Design -> Fabricate process.
+
+    This is a static export of the animation's resolved end-state. On the live
+    site this element animates: a sparse point cloud fades out first, then the
+    white outline draws itself, then the orange highlighted edge and origin
+    point appear last. Source: src/components/sections/Hero.tsx
+  -->
+  <rect width="400" height="400" fill="#0B0D0F"/>
+
+  <path
+    d="M120 280 L120 140 Q120 110 150 110 L250 110 Q280 110 280 140 L280 200 L240 200 L240 150 L160 150 L160 280 Z"
+    fill="none" stroke="#F7F7F5" stroke-width="1.5"
+  />
+  <path
+    d="M240 200 L280 200 L280 280 L160 280"
+    fill="none" stroke="#FF5A1F" stroke-width="1.5"
+  />
+  <circle cx="200" cy="195" r="3" fill="#FF5A1F"/>
+
+  <text x="200" y="340" text-anchor="middle" font-family="monospace" font-size="10" letter-spacing="1" fill="#8A929C">
+    POINT CLOUD &#8594; SURFACE &#8594; MODEL
+  </text>
+</svg>
